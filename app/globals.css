@@ -163,9 +163,14 @@ body {
   box-shadow: 2px 2px 0 0 var(--ink);
 }
 
-/* Untitled-design crops are white-on-black — invert + multiply for paper */
+/* Untitled-design crops are white-on-black — invert for paper, boost contrast so lines aren’t washed out */
 .how-ink-icon {
-  filter: invert(1);
+  filter: invert(1) contrast(1.45) brightness(0.72);
+  mix-blend-mode: multiply;
+}
+
+.how-flow-art {
+  filter: invert(1) contrast(1.65) brightness(0.55);
   mix-blend-mode: multiply;
 }
 
