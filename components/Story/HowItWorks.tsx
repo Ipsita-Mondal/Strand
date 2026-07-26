@@ -24,24 +24,28 @@ const STEPS = [
     title: "Connect your brand",
     copy: "Tell us your brand name, competitors, and category. Takes 60 seconds.",
     icon: HOW.tag,
+    accent: "#FFD85A",
   },
   {
     n: "02",
     title: "We track AI prompts",
     copy: "We run hundreds of realistic customer queries across ChatGPT, Claude, Gemini, and Perplexity daily.",
     icon: HOW.search,
+    accent: "#6C8CFF",
   },
   {
     n: "03",
     title: "Get your visibility report",
     copy: "See your mention rate, ranking vs. competitors, sentiment, and which sources AI is citing.",
     icon: HOW.chart,
+    accent: "#9BC995",
   },
   {
     n: "04",
     title: "Take action",
     copy: "We surface the exact gaps pulling your score down, and give you a clear list of what to fix first.",
     icon: HOW.target,
+    accent: "#E8A598",
   },
 ];
 
@@ -55,22 +59,39 @@ export default function HowItWorks() {
       const reduced = prefersReducedMotion();
       const underline = underlineRef.current;
       const cards = gsap.utils.toArray<HTMLElement>("[data-how-card]");
+      const icons = gsap.utils.toArray<HTMLElement>("[data-how-icon]");
+      const nums = gsap.utils.toArray<HTMLElement>("[data-how-num]");
+      const sparks = gsap.utils.toArray<HTMLElement>("[data-how-spark]");
       const flow = sectionRef.current?.querySelector(
         "[data-how-flow]"
       ) as HTMLElement | null;
 
       prepareStroke(underline);
 
+      const baseRots = cards.map((_, i) => (i % 2 === 0 ? -1.2 : 1.1));
+
       if (reduced) {
         gsap.set(underline, { strokeDashoffset: 0, stroke: "#FFD85A" });
-        gsap.set(cards, { opacity: 1, y: 0 });
+        cards.forEach((card, i) => {
+          gsap.set(card, { opacity: 1, y: 0, rotation: 1, rotation: baseRots[i] });
+        });
         gsap.set(flow, { opacity: 1, y: 0 });
+        gsap.set(sparks, { opacity: 1, scale: 1 });
         return;
       }
 
-      gsap.set(cards, { opacity: 0, y: 28 });
+      cards.forEach((card, i) => {
+        gsap.set(card, {
+          opacity: 0,
+          y: 40,
+          scale: 0.88,
+          rotation: baseRots[i] * 3,
+        });
+      });
       gsap.set(flow, { opacity: 0, y: 20 });
       gsap.set(underline, { stroke: "#FFD85A" });
+      gsap.set(sparks, { opacity: 0, scale: 0 });
+      gsap.set(nums, { scale: 0.7 });
 
       const enter = gsap.timeline({
         scrollTrigger: {
@@ -90,12 +111,151 @@ export default function HowItWorks() {
           flow,
           { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" },
           0.15
+        );
+
+      cards.forEach((card, i) => {
+        enter.to(
+          card,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotation: baseRots[i],
+            duration: 0.7,
+            ease: "back.out(1.8)",
+          },
+          0.32 + i * 0.12
+        );
+      });
+
+      enter
+        .to(
+          nums,
+          {
+            scale: 1,
+            duration: 0.4,
+            stagger: 0.12,
+            ease: "back.out(2.2)",
+          },
+          0.45
         )
         .to(
-          cards,
-          { opacity: 1, y: 0, stagger: 0.1, duration: 0.55, ease: "power2.out" },
-          0.35
+          sparks,
+          {
+            opacity: 1,
+            scale: 1,
+            stagger: 0.06,
+            duration: 0.35,
+            ease: "back.out(2)",
+          },
+          0.55
         );
+
+      // Idle life — icons bob, sparks twinkle
+      gsap.to(icons, {
+        y: "+=8",
+        rotation: "+=6",
+        duration: 2.1,
+        yoyo: true,
+        repeat: -1,
+        stagger: 0.22,
+        ease: "sine.inOut",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          end: "bottom top",
+          toggleActions: "play pause resume pause",
+        },
+      });
+
+      gsap.to(sparks, {
+        opacity: 0.35,
+        scale: 1.25,
+        duration: 0.9,
+        yoyo: true,
+        repeat: -1,
+        stagger: 0.15,
+        ease: "sine.inOut",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          end: "bottom top",
+          toggleActions: "play pause resume pause",
+        },
+      });
+
+      // Soft idle wobble on cards
+      cards.forEach((card, i) => {
+        gsap.to(card, {
+          rotation: baseRots[i] + (i % 2 === 0 ? -0.6 : 0.6),
+          duration: 2.4 + i * 0.2,
+          yoyo: true,
+          repeat: -1,
+          ease: "sine.inOut",
+          delay: 1.2 + i * 0.1,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            end: "bottom top",
+            toggleActions: "play pause resume pause",
+          },
+        });
+      });
+
+      // Hover wiggle
+      const cleanups: Array<() => void> = [];
+      cards.forEach((card, i) => {
+        const icon = card.querySelector("[data-how-icon]");
+        const baseRot = baseRots[i];
+        const enterHover = () => {
+          gsap.to(card, {
+            y: -10,
+            rotation: baseRot + (i % 2 === 0 ? -2.2 : 2.2),
+            duration: 0.35,
+            ease: "back.out(1.8)",
+            overwrite: "auto",
+          });
+          if (icon) {
+            gsap.to(icon, {
+              scale: 1.18,
+              rotation: gsap.utils.random(-12, 12),
+              duration: 0.4,
+              ease: "back.out(2)",
+              overwrite: "auto",
+            });
+          }
+        };
+        const leaveHover = () => {
+          gsap.to(card, {
+            y: 0,
+            rotation: baseRot,
+            duration: 0.35,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
+          if (icon) {
+            gsap.to(icon, {
+              scale: 1,
+              rotation: 0,
+              duration: 0.35,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          }
+        };
+        card.addEventListener("mouseenter", enterHover);
+        card.addEventListener("mouseleave", leaveHover);
+        card.addEventListener("focusin", enterHover);
+        card.addEventListener("focusout", leaveHover);
+        cleanups.push(() => {
+          card.removeEventListener("mouseenter", enterHover);
+          card.removeEventListener("mouseleave", leaveHover);
+          card.removeEventListener("focusin", enterHover);
+          card.removeEventListener("focusout", leaveHover);
+        });
+      });
+
+      return () => cleanups.forEach((fn) => fn());
     },
     { scope: sectionRef }
   );
@@ -161,35 +321,75 @@ export default function HowItWorks() {
           </h2>
         </div>
 
-        {/* Big flow art — Untitled design (1)/front.svg */}
         <div
           data-how-flow
-          className="relative mx-auto mt-4 w-full max-w-5xl md:mt-5"
+          className="relative mx-auto mt-3 w-full max-w-6xl md:mt-4"
         >
-          <div className="mx-auto flex h-[200px] w-full items-center justify-center overflow-hidden sm:h-[240px] md:h-[280px]">
+          <div className="mx-auto flex h-[280px] w-full items-center justify-center overflow-hidden sm:h-[340px] md:h-[400px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={FLOW}
               alt="From brand to answer — Strand tracks the path automatically"
-              className="how-flow-art h-[220%] w-[220%] max-w-none object-contain object-center sm:h-[240%] sm:w-[240%]"
+              className="how-flow-art h-[280%] w-[280%] max-w-none object-contain object-center sm:h-[300%] sm:w-[300%] md:h-[320%] md:w-[320%]"
               loading="lazy"
               draggable={false}
             />
           </div>
         </div>
 
-        {/* Step cards 2×2 — large matching icons */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 md:mt-5 md:gap-5">
-          {STEPS.map((step) => (
+        {/* Step cards — cartoony, animated */}
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 md:mt-8 md:gap-6">
+          {STEPS.map((step, i) => (
             <div
               key={step.n}
               data-how-card
-              className="cartoon-card relative flex min-h-[160px] items-start gap-4 p-5 sm:min-h-[180px] sm:p-6"
+              tabIndex={0}
+              className="how-step-card relative flex min-h-[170px] cursor-pointer items-start gap-4 p-5 outline-none focus-visible:ring-2 focus-visible:ring-ink/30 sm:min-h-[190px] sm:p-6"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-paper">
+              {/* Accent blob */}
+              <span
+                className="pointer-events-none absolute -right-2 -top-2 h-10 w-10 rounded-full opacity-40"
+                style={{ background: step.accent }}
+                aria-hidden="true"
+              />
+
+              {/* Motion sparks */}
+              <svg
+                data-how-spark
+                className="absolute -left-2 -top-2 h-4 w-4"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 4 L5 2 M2 8 L6 8"
+                  fill="none"
+                  stroke="#111"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <svg
+                data-how-spark
+                className="absolute -right-1 top-3 h-3.5 w-3.5"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 3 L7 5 M10 8 L6 7"
+                  fill="none"
+                  stroke="#111"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <span
+                data-how-num
+                className="how-step-num relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-paper"
+              >
                 {step.n}
               </span>
-              <div className="min-w-0 flex-1 pr-24 sm:pr-28">
+              <div className="relative z-10 min-w-0 flex-1 pr-24 sm:pr-28">
                 <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
                   {step.title}
                 </h3>
@@ -200,7 +400,10 @@ export default function HowItWorks() {
                   {step.copy}
                 </p>
               </div>
-              <div className="absolute bottom-2 right-2 flex h-24 w-24 items-center justify-center overflow-visible sm:bottom-3 sm:right-3 sm:h-28 sm:w-28">
+              <div
+                data-how-icon
+                className="absolute bottom-2 right-2 z-10 flex h-24 w-24 items-center justify-center overflow-visible sm:bottom-3 sm:right-3 sm:h-28 sm:w-28"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={step.icon}
@@ -209,6 +412,23 @@ export default function HowItWorks() {
                   loading="lazy"
                 />
               </div>
+
+              {/* Tiny star accent on alt cards */}
+              {i % 2 === 1 && (
+                <svg
+                  data-how-spark
+                  className="absolute bottom-3 left-4 h-4 w-4"
+                  viewBox="0 0 14 14"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 1 L8 5.5 L12.5 6.5 L8 7.5 L7 12 L6 7.5 L1.5 6.5 L6 5.5 Z"
+                    fill={step.accent}
+                    stroke="#111"
+                    strokeWidth="0.7"
+                  />
+                </svg>
+              )}
             </div>
           ))}
         </div>

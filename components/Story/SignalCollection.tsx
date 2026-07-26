@@ -13,19 +13,17 @@ import { KEEPER, SIGNALS } from "@/lib/assets";
 
 const KEEPER_SRC = KEEPER.pulling;
 
-/** Continuous strand keeper → signals → AI (viewBox 1100×400) */
 const STRAND_D =
-  "M 170 275 C 260 220, 340 300, 420 255 C 500 210, 580 295, 660 250 C 740 205, 820 285, 900 235 C 950 210, 990 225, 1030 220";
+  "M 170 275 C 280 215, 380 305, 480 250 C 580 195, 680 300, 780 245 C 860 210, 940 235, 1020 225";
 
 const VB_W = 1100;
 const VB_H = 400;
 
-/** Spaced along the curve — icon above bead, label below (no overlap) */
+/** Three signal stops only — no Conversations */
 const NODES = [
-  { src: SIGNALS.star, label: "Reviews", x: 355, y: 270, icon: 56 },
-  { src: SIGNALS.folder, label: "Articles", x: 535, y: 248, icon: 64 },
-  { src: SIGNALS.website, label: "Website", x: 715, y: 258, icon: 62 },
-  { src: SIGNALS.message, label: "Conversations", x: 895, y: 236, icon: 52 },
+  { src: SIGNALS.star, label: "Reviews", x: 380, y: 268 },
+  { src: SIGNALS.folder, label: "Articles", x: 560, y: 248 },
+  { src: SIGNALS.website, label: "Website", x: 740, y: 255 },
 ];
 
 const FEATURES = [
@@ -68,8 +66,6 @@ export default function SignalCollection() {
       registerGsap();
       const reduced = prefersReducedMotion();
       const path = pathRef.current;
-      // Animate inner content only — never scale the positioned wrapper
-      const nodes = gsap.utils.toArray<HTMLElement>("[data-strand-node]");
       const features = gsap.utils.toArray<HTMLElement>(
         "[data-feature]",
         featuresRef.current
@@ -81,15 +77,18 @@ export default function SignalCollection() {
 
       prepareStroke(path);
 
+      // Icons stay visible — only strand + note + end caption animate
+      gsap.set("[data-strand-node]", { opacity: 1 });
+      gsap.set("[data-knows]", { opacity: reduced ? 1 : 0 });
+
       if (reduced) {
         gsap.set(path, { strokeDashoffset: 0 });
-        gsap.set(nodes, { opacity: 1 });
         gsap.set(features, { opacity: 1, y: 0 });
         gsap.set("[data-note]", { opacity: 1 });
+        gsap.set("[data-knows]", { opacity: 1 });
         return;
       }
 
-      gsap.set(nodes, { opacity: 0 });
       gsap.set(features, { opacity: 0, y: 24 });
       gsap.set("[data-note]", { opacity: 0 });
 
@@ -97,7 +96,7 @@ export default function SignalCollection() {
         scrollTrigger: {
           trigger: stageRef.current,
           start: "top 18%",
-          end: "+=90%",
+          end: "+=80%",
           pin: true,
           pinSpacing: true,
           scrub: true,
@@ -107,33 +106,8 @@ export default function SignalCollection() {
       });
 
       tl.to(path, { strokeDashoffset: 0, ease: "none", duration: 1 }, 0);
-
-      nodes.forEach((el, i) => {
-        tl.to(el, { opacity: 1, duration: 0.14, ease: "power1.out" }, 0.2 + i * 0.14);
-      });
-
-      tl.to("[data-note]", { opacity: 1, duration: 0.2 }, 0.35);
-
-      const icons = gsap.utils.toArray<HTMLElement>("[data-strand-icon]");
-      const float = gsap.to(icons, {
-        y: -5,
-        duration: 2.2,
-        yoyo: true,
-        repeat: -1,
-        ease: "sine.inOut",
-        stagger: 0.2,
-        paused: true,
-      });
-
-      ScrollTrigger.create({
-        trigger: stageRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        onEnter: () => float.play(),
-        onEnterBack: () => float.play(),
-        onLeave: () => float.pause(),
-        onLeaveBack: () => float.pause(),
-      });
+      tl.to("[data-note]", { opacity: 1, duration: 0.2 }, 0.25);
+      tl.to("[data-knows]", { opacity: 1, duration: 0.25 }, 0.7);
 
       ScrollTrigger.create({
         trigger: featuresRef.current,
@@ -245,7 +219,6 @@ export default function SignalCollection() {
         ref={stageRef}
         className="relative mx-auto mt-8 h-[min(58vh,500px)] min-h-[360px] w-full max-w-6xl md:mt-10"
       >
-        {/* Stretch SVG to stage so % positions match the path exactly */}
         <svg
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           className="absolute inset-0 h-full w-full"
@@ -279,7 +252,6 @@ export default function SignalCollection() {
           )}
         </svg>
 
-        {/* Keeper — story start */}
         <div className="absolute bottom-[-2%] left-[-1%] z-20 w-[33%] max-w-[300px] md:max-w-[340px]">
           <div
             data-note
@@ -318,39 +290,68 @@ export default function SignalCollection() {
           />
         </div>
 
-        {/* Signal stops — fixed spaced positions on the strand */}
         {NODES.map((n) => (
           <div
             key={n.label}
-            className="absolute z-10 -translate-x-1/2"
+            data-strand-node
+            className="absolute z-30 flex -translate-x-1/2 flex-col items-center"
             style={{
               left: `${(n.x / VB_W) * 100}%`,
               top: `${(n.y / VB_H) * 100}%`,
             }}
           >
-            <div data-strand-node className="relative">
+            {/* Large box + scale — assets are tall padded canvases */}
+            <div className="-mt-[5.5rem] flex h-[5.25rem] w-[5.25rem] items-center justify-center overflow-visible sm:-mt-28 sm:h-28 sm:w-28">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                data-strand-icon
                 src={n.src}
                 alt={n.label}
-                width={n.icon}
-                height={n.icon}
-                className="absolute bottom-2 left-1/2 -translate-x-1/2 object-contain"
-                style={{ width: n.icon, height: n.icon }}
+                className="h-[140%] w-[140%] max-w-none object-contain object-center"
                 loading="eager"
+                draggable={false}
               />
-              <span
-                className="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap text-xs text-ink/75 sm:text-sm"
-                style={{ fontFamily: "var(--font-geist-sans)" }}
-              >
-                {n.label}
-              </span>
             </div>
+            <span className="mt-3 block h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+            <span
+              className="mt-1 whitespace-nowrap text-xs font-medium text-ink/80 sm:text-sm"
+              style={{ fontFamily: "var(--font-geist-sans)" }}
+            >
+              {n.label}
+            </span>
           </div>
         ))}
 
-        {/* AI — story end */}
+        {/* End caption — replaces Conversations */}
+        <div
+          data-knows
+          className="absolute bottom-[36%] right-[26%] z-30 flex max-w-[9rem] flex-col items-center sm:right-[28%] md:right-[30%] md:max-w-[11rem]"
+        >
+          <p className="font-caveat text-center text-xl leading-tight text-ink md:text-2xl">
+            now AI knows your brand
+          </p>
+          <svg
+            className="mt-1 h-12 w-16 rotate-[18deg]"
+            viewBox="0 0 64 48"
+            aria-hidden="true"
+          >
+            <path
+              d="M10 6 C 22 24, 38 34, 54 40"
+              fill="none"
+              stroke="#111"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M44 28 L54 40 L42 38"
+              fill="none"
+              stroke="#111"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
         <div className="absolute bottom-[-2%] right-[-1%] z-20 w-[37%] max-w-[320px] md:max-w-[360px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -374,15 +375,17 @@ export default function SignalCollection() {
             data-feature
             className="feature-card cartoon-card flex cursor-pointer flex-col items-center px-4 py-5 text-center outline-none transition-[box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ink/30 sm:px-5 sm:py-6"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              data-feature-icon
-              src={f.src}
-              alt=""
-              className="h-auto w-24 object-contain sm:w-28 md:w-32"
-              loading="lazy"
-            />
-            <h3 className="font-display mt-4 text-lg font-bold text-ink">
+            <div className="flex h-28 w-28 items-center justify-center overflow-visible sm:h-32 sm:w-32">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                data-feature-icon
+                src={f.src}
+                alt=""
+                className="h-[130%] w-[130%] max-w-none object-contain"
+                loading="lazy"
+              />
+            </div>
+            <h3 className="font-display mt-3 text-lg font-bold text-ink">
               {f.title}
             </h3>
             <p

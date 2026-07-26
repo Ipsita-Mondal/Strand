@@ -6,6 +6,8 @@ import AIVisibilityControl from "@/components/Story/AIVisibilityControl";
 import AIScene from "@/components/Story/AIScene";
 import OurProjects from "@/components/Story/OurProjects";
 import HowItWorks from "@/components/Story/HowItWorks";
+import Pricing from "@/components/Story/Pricing";
+import FAQ from "@/components/Story/FAQ";
 import FinalCTA from "@/components/Closing/FinalCTA";
 import ScrollStrandProvider from "@/animations/useScrollStrand";
 
@@ -22,6 +24,8 @@ export default function Home() {
           <AIScene />
           <OurProjects />
           <HowItWorks />
+          <Pricing />
+          <FAQ />
           <FinalCTA />
         </main>
       </div>
