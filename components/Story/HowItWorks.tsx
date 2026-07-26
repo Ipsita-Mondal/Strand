@@ -184,24 +184,6 @@ export default function HowItWorks() {
         },
       });
 
-      // Soft idle wobble on cards
-      cards.forEach((card, i) => {
-        gsap.to(card, {
-          rotation: baseRots[i] + (i % 2 === 0 ? -0.6 : 0.6),
-          duration: 2.4 + i * 0.2,
-          yoyo: true,
-          repeat: -1,
-          ease: "sine.inOut",
-          delay: 1.2 + i * 0.1,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            end: "bottom top",
-            toggleActions: "play pause resume pause",
-          },
-        });
-      });
-
       // Hover wiggle
       const cleanups: Array<() => void> = [];
       cards.forEach((card, i) => {
@@ -218,7 +200,6 @@ export default function HowItWorks() {
           if (icon) {
             gsap.to(icon, {
               scale: 1.18,
-              rotation: gsap.utils.random(-12, 12),
               duration: 0.4,
               ease: "back.out(2)",
               overwrite: "auto",
@@ -236,7 +217,6 @@ export default function HowItWorks() {
           if (icon) {
             gsap.to(icon, {
               scale: 1,
-              rotation: 0,
               duration: 0.35,
               ease: "power2.out",
               overwrite: "auto",
