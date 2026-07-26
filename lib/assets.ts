@@ -8,7 +8,7 @@ export type KeeperPose =
   | "yay"
   | "excited";
 
-export const LOGO = "/assets/logo.svg";
+export const LOGO = "/assets/strandlogo.svg";
 
 /** Line-art plate used in the colorable hero (Woset-style play) */
 export const COLORABLE_HERO = "/assets/happy-color.svg";

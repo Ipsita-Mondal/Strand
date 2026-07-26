@@ -103,7 +103,7 @@ export default function IntroducingStrand() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <a href="#collect" className="sticker-btn-fill">
+              <a href="#how-it-works" className="sticker-btn-fill">
                 <span>How it works</span>
                 <span className="sticker-arrow" aria-hidden="true">
                   →

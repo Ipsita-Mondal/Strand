@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import {
   gsap,
@@ -122,13 +121,14 @@ export default function FinalCTA() {
       </div>
 
       <footer className="mx-auto mt-28 flex max-w-4xl flex-col items-center gap-6 border-t border-ink/10 pt-10">
-        <Image
-          src={LOGO}
-          alt="Strand"
-          width={200}
-          height={64}
-          className="h-12 w-auto object-contain sm:h-14"
-        />
+        <a href="#top" className="relative block h-16 w-40 overflow-hidden" aria-label="Strand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={LOGO}
+            alt="Strand"
+            className="absolute left-1/2 top-1/2 h-[340%] w-auto max-w-none -translate-x-1/2 -translate-y-[48%] object-contain"
+          />
+        </a>
         <div
           className="flex flex-wrap justify-center gap-6 text-sm text-ink/60"
           style={{ fontFamily: "var(--font-geist-sans)" }}
@@ -139,8 +139,8 @@ export default function FinalCTA() {
           <a href="#ai" className="hover:text-ink">
             How AI sees
           </a>
-          <a href="#dashboard" className="hover:text-ink">
-            Preview
+          <a href="#how-it-works" className="hover:text-ink">
+            How it works
           </a>
           <a href="mailto:hello@strand.ai" className="hover:text-ink">
             hello@strand.ai

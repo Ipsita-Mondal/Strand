@@ -139,6 +139,36 @@ body {
   filter: brightness(0.98);
 }
 
+/* Cartoony frames & cards */
+.cartoon-frame {
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+
+.cartoon-card {
+  border: 2px solid var(--ink);
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--paper) 88%, #fff);
+  box-shadow: 4px 4px 0 0 rgba(17, 17, 17, 0.12);
+}
+
+.feature-card:hover {
+  box-shadow: 6px 6px 0 0 var(--ink);
+  background: #fff;
+}
+
+.feature-card:active {
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+/* Untitled-design crops are white-on-black — invert + multiply for paper */
+.how-ink-icon {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+
 .sticker-arrow {
   display: inline-flex;
   align-items: center;
@@ -171,11 +201,94 @@ body {
 }
 
 @media (max-width: 640px) {
-  #collect [data-attach] img {
-    width: 3rem;
+  #collect [data-attach]:not([data-handoff]) img {
+    max-width: 3.5rem;
+  }
+
+  #collect [data-handoff] img[alt="AI"] {
+    max-width: none;
+    width: 100%;
+  }
+
+  #collect [data-feature-icon] {
+    width: 6.5rem;
   }
 
   #ai [data-piece] img {
-    width: 3.25rem;
+    width: 4rem;
+  }
+}
+
+/* Animated project “video” surfaces */
+@keyframes project-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes project-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes project-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes project-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.project-video-bg {
+  background-size: 200% 200%;
+  animation: project-shimmer 8s ease-in-out infinite alternate;
+}
+
+.project-video-layer {
+  animation: project-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.project-bob {
+  animation: project-bob 2.8s ease-in-out infinite;
+}
+
+.project-pulse-ring {
+  animation: project-pulse-ring 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-video-bg,
+  .project-video-layer,
+  .project-bob,
+  .project-pulse-ring {
+    animation: none !important;
   }
 }

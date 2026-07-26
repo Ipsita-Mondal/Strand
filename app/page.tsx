@@ -1,10 +1,11 @@
 import Nav from "@/components/Nav";
 import HeroScene from "@/components/Hero/HeroScene";
-import IntroducingStrand from "@/components/Story/IntroducingStrand";
 import SignalCollection from "@/components/Story/SignalCollection";
+import IntroducingStrand from "@/components/Story/IntroducingStrand";
+import AIVisibilityControl from "@/components/Story/AIVisibilityControl";
 import AIScene from "@/components/Story/AIScene";
-import VisibilityScene from "@/components/Story/VisibilityScene";
-import DashboardReveal from "@/components/Product/DashboardReveal";
+import OurProjects from "@/components/Story/OurProjects";
+import HowItWorks from "@/components/Story/HowItWorks";
 import FinalCTA from "@/components/Closing/FinalCTA";
 import ScrollStrandProvider from "@/animations/useScrollStrand";
 
@@ -15,11 +16,12 @@ export default function Home() {
         <Nav />
         <main>
           <HeroScene />
-          <IntroducingStrand />
           <SignalCollection />
+          <IntroducingStrand />
+          <AIVisibilityControl />
           <AIScene />
-          <VisibilityScene />
-          <DashboardReveal />
+          <OurProjects />
+          <HowItWorks />
           <FinalCTA />
         </main>
       </div>
