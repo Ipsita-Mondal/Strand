@@ -73,7 +73,7 @@ export default function HowItWorks() {
       if (reduced) {
         gsap.set(underline, { strokeDashoffset: 0, stroke: "#FFD85A" });
         cards.forEach((card, i) => {
-          gsap.set(card, { opacity: 1, y: 0, rotation: 1, rotation: baseRots[i] });
+          gsap.set(card, { opacity: 1, y: 0, scale: 1, rotation: baseRots[i] });
         });
         gsap.set(flow, { opacity: 1, y: 0 });
         gsap.set(sparks, { opacity: 1, scale: 1 });
