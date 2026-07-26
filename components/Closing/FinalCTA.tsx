@@ -80,7 +80,7 @@ export default function FinalCTA() {
       className="relative px-4 pb-16 pt-24 sm:px-6 md:px-10"
     >
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <div className="mb-6 w-36 md:w-44">
+        <div className="mb-8 w-56 sm:w-64 md:mb-10 md:w-80">
           <StrandKeeper pose="yay" className="w-full" />
         </div>
 

@@ -321,38 +321,37 @@ export default function SignalCollection() {
           </div>
         ))}
 
-        {/* End caption — replaces Conversations */}
-        <div
-          data-knows
-          className="absolute bottom-[36%] right-[26%] z-30 flex max-w-[9rem] flex-col items-center sm:right-[28%] md:right-[30%] md:max-w-[11rem]"
-        >
-          <p className="font-caveat text-center text-xl leading-tight text-ink md:text-2xl">
-            now AI knows your brand
-          </p>
-          <svg
-            className="mt-1 h-12 w-16 rotate-[18deg]"
-            viewBox="0 0 64 48"
-            aria-hidden="true"
-          >
-            <path
-              d="M10 6 C 22 24, 38 34, 54 40"
-              fill="none"
-              stroke="#111"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M44 28 L54 40 L42 38"
-              fill="none"
-              stroke="#111"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-
         <div className="absolute bottom-[-2%] right-[-1%] z-20 w-[37%] max-w-[320px] md:max-w-[360px]">
+          {/* Caption above girl + robot handoff */}
+          <div
+            data-knows
+            className="absolute -top-2 left-1/2 z-30 flex w-[10rem] -translate-x-1/2 flex-col items-center sm:w-[11.5rem] md:-top-4 md:w-[13rem]"
+          >
+            <p className="font-caveat text-center text-xl leading-tight text-ink md:text-2xl">
+              now AI knows your brand
+            </p>
+            <svg
+              className="mt-0.5 h-10 w-14 rotate-[12deg]"
+              viewBox="0 0 64 48"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 4 C 26 18, 34 28, 42 38"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M32 32 L42 38 L34 40"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={SIGNALS.aiAlt}

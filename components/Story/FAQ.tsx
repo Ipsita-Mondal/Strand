@@ -53,13 +53,16 @@ export default function FAQ() {
       const plant = sectionRef.current?.querySelector(
         "[data-faq-plant]"
       ) as HTMLElement | null;
+      const sparks = gsap.utils.toArray<HTMLElement>("[data-faq-spark]");
 
       if (reduced) {
         gsap.set(items, { opacity: 1, y: 0 });
+        gsap.set(sparks, { opacity: 1, scale: 1 });
         return;
       }
 
       gsap.set(items, { opacity: 0, y: 20 });
+      gsap.set(sparks, { opacity: 0, scale: 0.4 });
 
       gsap.to(items, {
         opacity: 1,
@@ -74,9 +77,39 @@ export default function FAQ() {
         },
       });
 
+      gsap.to(sparks, {
+        opacity: 1,
+        scale: 1,
+        stagger: 0.1,
+        duration: 0.45,
+        ease: "back.out(2)",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 70%",
+          toggleActions: "play none none none",
+        },
+      });
+
+      gsap.to(sparks, {
+        opacity: 0.45,
+        scale: 1.2,
+        duration: 1.1,
+        yoyo: true,
+        repeat: -1,
+        stagger: 0.18,
+        ease: "sine.inOut",
+        delay: 0.6,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          end: "bottom top",
+          toggleActions: "play pause resume pause",
+        },
+      });
+
       if (thinker) {
         gsap.to(thinker, {
-          y: -6,
+          y: -8,
           duration: 2.4,
           yoyo: true,
           repeat: -1,
@@ -92,7 +125,7 @@ export default function FAQ() {
 
       if (plant) {
         gsap.to(plant, {
-          rotate: 3,
+          rotate: 4,
           duration: 2.8,
           yoyo: true,
           repeat: -1,
@@ -116,7 +149,7 @@ export default function FAQ() {
       ref={sectionRef}
       className="relative overflow-hidden bg-paper px-4 py-14 sm:px-6 md:px-10 md:py-20"
     >
-      <div className="relative mx-auto max-w-4xl">
+      <div className="relative mx-auto max-w-5xl">
         <div className="text-center">
           <span className="font-hand relative inline-flex items-center rounded-xl border-2 border-ink px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink">
             FAQ
@@ -171,39 +204,156 @@ export default function FAQ() {
         </div>
 
         <div className="relative mt-10 md:mt-12">
-          {/* Thinker — left */}
+          {/* Thinker — left, oversized artboard crop */}
           <div
             data-faq-thinker
-            className="pointer-events-none absolute -left-2 top-8 z-10 hidden w-[22%] max-w-[160px] lg:block xl:-left-6 xl:max-w-[180px]"
+            className="pointer-events-none absolute -left-4 top-4 z-10 hidden h-[280px] w-[220px] overflow-visible lg:block xl:-left-10 xl:h-[320px] xl:w-[260px]"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={THINKER}
-              alt=""
-              className="how-ink-icon h-auto w-full object-contain"
-              loading="lazy"
-              draggable={false}
-            />
+            <div className="flex h-full w-full items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={THINKER}
+                alt=""
+                className="faq-ink-art h-[160%] w-[160%] max-w-none object-contain"
+                loading="lazy"
+                draggable={false}
+              />
+            </div>
+
+            {/* Stars around thinker */}
+            <svg
+              data-faq-spark
+              className="absolute right-2 top-2 h-5 w-5"
+              viewBox="0 0 14 14"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 1 L8 5.5 L12.5 6.5 L8 7.5 L7 12 L6 7.5 L1.5 6.5 L6 5.5 Z"
+                fill="#FFD85A"
+                stroke="#111"
+                strokeWidth="0.8"
+              />
+            </svg>
+            <svg
+              data-faq-spark
+              className="absolute right-8 top-10 h-3.5 w-3.5"
+              viewBox="0 0 14 14"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 1 L8 5.5 L12.5 6.5 L8 7.5 L7 12 L6 7.5 L1.5 6.5 L6 5.5 Z"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.1"
+              />
+            </svg>
+            <svg
+              data-faq-spark
+              className="absolute left-4 top-16 h-3 w-3"
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 4 L5 2 M2 8 L6 8"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+              />
+            </svg>
+            <svg
+              data-faq-spark
+              className="absolute bottom-8 right-0 h-3 w-3"
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 3 L7 5 M10 8 L6 7"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
 
           {/* Plant — right */}
           <div
             data-faq-plant
-            className="pointer-events-none absolute -right-2 bottom-24 z-10 hidden w-[18%] max-w-[130px] lg:block xl:-right-4 xl:max-w-[150px]"
+            className="pointer-events-none absolute -right-2 bottom-16 z-10 hidden h-[220px] w-[180px] overflow-visible lg:block xl:-right-8 xl:h-[260px] xl:w-[210px]"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={PLANT}
-              alt=""
-              className="how-ink-icon h-auto w-full object-contain"
-              loading="lazy"
-              draggable={false}
-            />
+            <div className="flex h-full w-full items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={PLANT}
+                alt=""
+                className="faq-ink-art h-[155%] w-[155%] max-w-none object-contain"
+                loading="lazy"
+                draggable={false}
+              />
+            </div>
+
+            {/* Stars / sparkles around plant */}
+            <svg
+              data-faq-spark
+              className="absolute left-2 top-2 h-4 w-4"
+              viewBox="0 0 14 14"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 1 L8.2 5.2 L12.5 6.5 L8.2 7.8 L7 12 L5.8 7.8 L1.5 6.5 L5.8 5.2 Z"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.1"
+              />
+            </svg>
+            <svg
+              data-faq-spark
+              className="absolute right-4 top-8 h-3.5 w-3.5"
+              viewBox="0 0 14 14"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 1 L8 5.5 L12.5 6.5 L8 7.5 L7 12 L6 7.5 L1.5 6.5 L6 5.5 Z"
+                fill="#FFD85A"
+                stroke="#111"
+                strokeWidth="0.7"
+              />
+            </svg>
+            <svg
+              data-faq-spark
+              className="absolute -left-1 top-20 h-3 w-3"
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 4 L5 2 M2 8 L6 8"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+              />
+            </svg>
+            <svg
+              data-faq-spark
+              className="absolute bottom-6 right-1 h-3 w-3"
+              viewBox="0 0 12 12"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 3 L7 5 M10 8 L6 7"
+                fill="none"
+                stroke="#111"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
 
-          {/* Stars */}
+          {/* Extra floating stars near accordion edges */}
           <svg
-            className="pointer-events-none absolute left-[18%] top-0 hidden h-5 w-5 lg:block"
+            data-faq-spark
+            className="pointer-events-none absolute left-[22%] top-2 hidden h-4 w-4 lg:block"
             viewBox="0 0 14 14"
             aria-hidden="true"
           >
@@ -215,7 +365,8 @@ export default function FAQ() {
             />
           </svg>
           <svg
-            className="pointer-events-none absolute right-[20%] top-4 hidden h-4 w-4 lg:block"
+            data-faq-spark
+            className="pointer-events-none absolute right-[24%] top-6 hidden h-3.5 w-3.5 lg:block"
             viewBox="0 0 14 14"
             aria-hidden="true"
           >
@@ -224,6 +375,19 @@ export default function FAQ() {
               fill="none"
               stroke="#111"
               strokeWidth="1"
+            />
+          </svg>
+          <svg
+            data-faq-spark
+            className="pointer-events-none absolute bottom-28 left-[20%] hidden h-3 w-3 lg:block"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 1 L6.8 4.2 L10 5 L6.8 5.8 L6 9 L5.2 5.8 L2 5 L5.2 4.2 Z"
+              fill="#9BC995"
+              stroke="#111"
+              strokeWidth="0.6"
             />
           </svg>
 
@@ -318,6 +482,36 @@ export default function FAQ() {
               →
             </span>
           </a>
+
+          {/* CTA spark accents */}
+          <svg
+            data-faq-spark
+            className="pointer-events-none absolute -left-2 top-0 h-4 w-4 sm:left-1/4"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 4 L5 2 M2 8 L6 8"
+              fill="none"
+              stroke="#111"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <svg
+            data-faq-spark
+            className="pointer-events-none absolute -right-2 top-1 h-4 w-4 sm:right-1/4"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+          >
+            <path
+              d="M10 3 L7 5 M10 8 L6 7"
+              fill="none"
+              stroke="#111"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
       </div>
     </section>

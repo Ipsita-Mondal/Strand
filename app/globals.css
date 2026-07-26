@@ -174,6 +174,12 @@ body {
   mix-blend-mode: multiply;
 }
 
+/* FAQ side illustrations — darker, punchier ink */
+.faq-ink-art {
+  filter: invert(1) contrast(1.85) brightness(0.42);
+  mix-blend-mode: multiply;
+}
+
 /* Sketchy pricing cards */
 .pricing-card {
   border: 2px solid var(--ink);
