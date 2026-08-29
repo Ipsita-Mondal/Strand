@@ -466,7 +466,7 @@ export default function FAQ() {
           </svg>
 
           <a
-            href="#cta"
+            href="/coming-soon"
             className="sticker-btn relative z-10 !rounded-2xl !px-6 !py-3 !text-base"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

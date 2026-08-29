@@ -109,7 +109,7 @@ export default function IntroducingStrand() {
                   →
                 </span>
               </a>
-              <a href="#cta" className="sticker-btn">
+              <a href="/coming-soon" className="sticker-btn">
                 <svg
                   width="16"
                   height="16"

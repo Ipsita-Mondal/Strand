@@ -241,7 +241,7 @@ export default function Nav() {
             </span>
           </StrandWrapButton>
 
-          <StrandWrapButton href="#cta" variant="dark">
+          <StrandWrapButton href="/coming-soon" variant="dark">
             <span>Get early access</span>
             <span
               className="sticker-arrow !h-5 !w-5 !bg-paper !text-[10px] !text-ink"

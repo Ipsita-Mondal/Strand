@@ -147,7 +147,7 @@ export default function FinalCTA() {
 
           <a
             ref={btnRef}
-            href="mailto:hello@strand.ai?subject=Find%20my%20strand"
+            href="/coming-soon"
             className="font-hand relative z-10 rounded-full border-2 border-ink bg-accent-yellow px-10 py-4 text-xl text-ink transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             Find my strand

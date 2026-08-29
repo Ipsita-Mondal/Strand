@@ -352,7 +352,7 @@ export default function ColorPlay() {
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <a
-            href="#cta"
+            href="/coming-soon"
             data-hero-cta
             className="sticker-btn-fill !px-5 !py-3 !text-sm uppercase tracking-wide"
           >
